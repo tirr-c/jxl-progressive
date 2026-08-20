@@ -81,11 +81,18 @@ impl FfmpegErrorExt for c_int {
     }
 }
 
+#[cfg(target_os = "linux")]
+#[allow(non_camel_case_types)]
+type va_list = *mut ffmpeg::__va_list_tag;
+#[cfg(target_os = "macos")]
+#[allow(non_camel_case_types)]
+type va_list = ffmpeg::va_list;
+
 unsafe extern "C" fn ffmpeg_log(
     avcl: *mut c_void,
     level: c_int,
     fmt: *const c_char,
-    vl: ffmpeg::va_list,
+    vl: va_list,
 ) {
     let mut out = vec![0u8; 65536];
     unsafe {
