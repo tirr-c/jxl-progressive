@@ -121,8 +121,7 @@ fn main() -> Result<()> {
     let total_bytes = input.len();
     let mut progress = LoadProgress::new(0, total_bytes);
 
-    let mut decoder_options = JxlDecoderOptions::default();
-    decoder_options.progressive_mode = jxl::api::JxlProgressiveMode::Eager;
+    let decoder_options = JxlDecoderOptions::default();
 
     let mut output = std::fs::File::create(&opt.output)
         .wrap_err_with(|| format!("Failed to output file at {:?}", opt.output))?;

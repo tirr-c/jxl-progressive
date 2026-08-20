@@ -19,7 +19,7 @@ features = ["derive"]
 
 [dependencies.jxl]
 git = "https://github.com/libjxl/jxl-rs.git"
-rev = "7ae992e5a4ec24ce25f74267f6be7dee2d265101"
+rev = "f894671bf3ff7e73dd0f8e002934a4e1cc179673"
 features = ["all-simd", "tracing"]
 
 [dependencies.tracing-subscriber]
